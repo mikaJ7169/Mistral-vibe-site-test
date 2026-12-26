@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowIcon } from "@/components/ui/ArrowIcon";
+import { siteUrl } from "@/lib/site";
+
+const mentionsUrl = `${siteUrl}mentions/`;
+const openGraphImage = `${siteUrl}opengraph-image.png`;
 
 export const metadata: Metadata = {
   title: "Mentions du prototype",
   description: "Notice du concept fictif Robostral : distinction entre le modèle Mistral réel Robostral Navigate et les produits, performances, prix et fonctions imaginés.",
-  alternates: { canonical: "/mentions" },
+  alternates: { canonical: mentionsUrl },
   openGraph: {
     title: "Mentions du prototype Robostral",
     description: "Ce qui est réel, ce qui est fictif et les limites du concept Robostral.",
-    url: "/mentions",
+    url: mentionsUrl,
+    images: [{ url: openGraphImage, width: 1200, height: 630, alt: "Robostral — Mentions du prototype" }],
   },
 };
 

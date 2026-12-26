@@ -4,7 +4,7 @@ Site vitrine premium en français pour un concept fictif de flotte robotique pr�
 
 ## Stack
 
-- Next.js 16 avec App Router et rendu statique
+- Next.js 16 avec App Router et export statique `out/` compatible GitHub Pages
 - React 19 et TypeScript strict
 - Tailwind CSS
 - Framer Motion et illustrations SVG originales
@@ -20,7 +20,7 @@ npm run dev
 
 Le serveur de développement écoute sur `http://localhost:3000`.
 
-Pour servir le build de production :
+Pour générer puis servir l’export statique de production sur `http://127.0.0.1:3000` :
 
 ```bash
 npm run build
@@ -48,7 +48,11 @@ La suite navigateur vérifie les largeurs 390, 768 et 1440 px, les débordements
 
 ## Configuration publique
 
-Copier `.env.example` vers `.env.local` et définir `NEXT_PUBLIC_SITE_URL` avec l’URL publique du déploiement pour générer les URL canoniques, Open Graph, `robots.txt` et le sitemap. Aucune clé secrète n’est nécessaire.
+Copier `.env.example` vers `.env.local` et définir `NEXT_PUBLIC_SITE_URL` avec l’URL publique du déploiement pour générer les URL canoniques, Open Graph, `robots.txt` et le sitemap. Pour un site de projet GitHub Pages, `NEXT_PUBLIC_BASE_PATH` doit contenir le sous-chemin du dépôt, par exemple `/Mistral-vibe-site-test`. Le workflow `.github/workflows/pages.yml` renseigne ces deux variables automatiquement. Aucune clé secrète n’est nécessaire.
+
+## Déploiement GitHub Pages
+
+Le workflow `GitHub Pages` se déclenche sur chaque push de `main` et manuellement avec `workflow_dispatch`. Il génère l’export statique avec le sous-chemin du dépôt, téléverse `out/` comme artefact Pages puis le publie avec `actions/deploy-pages`. La configuration du dépôt doit rester sur **Source: GitHub Actions**.
 
 ## Structure
 

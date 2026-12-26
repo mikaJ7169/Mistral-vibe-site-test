@@ -30,19 +30,21 @@ export const metadata: Metadata = {
   applicationName: "Robostral",
   authors: [{ name: "Concept Robostral" }],
   creator: "Concept Robostral",
-  alternates: { canonical: "/" },
+  alternates: { canonical: siteUrl },
   openGraph: {
     title: "Robostral — Trois robots. Une seule intelligence.",
     description: "Un concept de flotte coordonnée pour vos opérations physiques. Simulation et configurateur fictifs.",
-    url: "/",
+    url: siteUrl,
     siteName: "Robostral",
     locale: "fr_FR",
     type: "website",
+    images: [{ url: `${siteUrl}opengraph-image.png`, width: 1200, height: 630, alt: "Robostral — Trois robots. Une seule intelligence." }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Robostral — Trois robots. Une seule intelligence.",
     description: "Découvrez le concept fictif d’une flotte de robots coordonnée.",
+    images: [`${siteUrl}opengraph-image.png`],
   },
   robots: { index: true, follow: true },
 };
