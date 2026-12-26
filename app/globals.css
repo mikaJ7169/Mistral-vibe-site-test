@@ -3,16 +3,146 @@
 @tailwind utilities;
 
 :root {
-  --font-sans: Arial;
-  --font-mono: monospace;
+  --ink: #111210;
+  --paper: #f3f1e9;
+  --signal: #ffd800;
 }
 
 * {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 74px;
+  background: var(--ink);
+}
+
 body {
   margin: 0;
-  background: #f3f1e9;
-  color: #111210;
+  overflow-x: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), Arial, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+section[id] {
+  scroll-margin-top: 74px;
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-[1500px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.17em] sm:text-[11px];
+  }
+
+  .display-title {
+    @apply font-sans font-medium leading-[0.92] tracking-[-0.065em];
+  }
+
+  .button-primary {
+    @apply inline-flex min-h-12 items-center justify-center gap-3 border border-signal bg-signal px-5 py-3 text-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal;
+  }
+
+  .button-secondary {
+    @apply inline-flex min-h-12 items-center justify-center gap-3 border border-ink/40 bg-transparent px-5 py-3 text-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-ink transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink;
+  }
+
+  .button-secondary-inverse {
+    @apply inline-flex min-h-12 items-center justify-center gap-3 border border-paper/40 bg-transparent px-5 py-3 text-center font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-paper transition-colors duration-200 hover:border-signal hover:bg-signal hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal;
+  }
+
+  .technical-panel {
+    @apply border border-ink/20 bg-paper;
+  }
+
+  .field-label {
+    @apply mb-2 block font-mono text-[10px] font-medium uppercase tracking-[0.13em] text-neutral-700;
+  }
+
+  .text-field {
+    @apply min-h-12 w-full rounded-none border border-ink/25 bg-white/40 px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-neutral-500 hover:border-ink/50 focus:border-ink focus:ring-2 focus:ring-ink/20;
+  }
+}
+
+.grid-paper {
+  background-image: linear-gradient(to right, rgb(17 18 16 / 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(17 18 16 / 0.075) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.grid-paper-inverse {
+  background-image: linear-gradient(to right, rgb(243 241 233 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(243 241 233 / 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(243 241 233 / 0.25);
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -6rem;
+  z-index: 100;
+  background: var(--signal);
+  color: var(--ink);
+  padding: 0.8rem 1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .grid-paper,
+  .grid-paper-inverse {
+    background-size: 32px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
